@@ -1,0 +1,38 @@
+@page "/"
+@using TaskManager.Core
+
+<PageTitle>Tasks</PageTitle>
+
+<main class="tasks">
+    <h1>Tasks</h1>
+
+    <form @onsubmit="AddTask">
+        <input @bind="_text" placeholder="New task" maxlength="100" aria-label="New task" />
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        @foreach (var task in _taskList.All)
+        {
+            <li @key="task.Id">
+                <label class="@(task.IsCompleted ? "completed" : "")">
+                    <input type="checkbox" @bind="task.IsCompleted" />
+                    @task.Text
+                </label>
+            </li>
+        }
+    </ul>
+
+    <p>Pending: @_taskList.PendingCount</p>
+    <footer>Version @AppVersion.Short</footer>
+</main>
+
+@code {
+    private readonly TaskList _taskList = new();
+    private string? _text;
+
+    private void AddTask()
+    {
+        if (_taskList.Add(_text)) _text = "";
+    }
+}

@@ -1,0 +1,8 @@
+.tasks { max-width: 480px; margin: 40px auto; padding: 0 16px; font-family: system-ui, sans-serif; }
+form { display: flex; gap: 8px; }
+form input { flex: 1; padding: 8px; font-size: 16px; }
+button { padding: 8px 12px; font-size: 16px; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+.completed { text-decoration: line-through; color: #666; }
+footer { margin-top: 32px; font-size: 13px; color: #666; }
