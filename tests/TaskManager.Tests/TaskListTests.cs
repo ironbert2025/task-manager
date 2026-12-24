@@ -1,0 +1,42 @@
+using TaskManager.Core;
+
+namespace TaskManager.Tests;
+
+public class TaskListTests
+{
+    [Fact]
+    public void AddsAPendingTask()
+    {
+        var taskList = new TaskList();
+
+        Assert.True(taskList.Add("  Buy bread "));
+
+        Assert.Equal("Buy bread", taskList.All[0].Text);
+        Assert.Equal(1, taskList.PendingCount);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void IgnoresEmptyText(string? text)
+    {
+        var taskList = new TaskList();
+
+        Assert.False(taskList.Add(text));
+
+        Assert.Empty(taskList.All);
+    }
+
+    [Fact]
+    public void CompletingATaskLowersThePendingCount()
+    {
+        var taskList = new TaskList();
+        taskList.Add("One");
+        taskList.Add("Two");
+
+        taskList.All[0].IsCompleted = true;
+
+        Assert.Equal(1, taskList.PendingCount);
+    }
+}
