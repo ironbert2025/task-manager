@@ -40,3 +40,33 @@ jobs:
         with:
           name: task-manager
           path: task-manager.tar.gz
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: production
+    env:
+      SERVER: ${{ secrets.EC2_HOST }}
+    steps:
+      - name: Download the package
+        uses: actions/download-artifact@v8
+        with:
+          name: task-manager
+
+      - name: Set up the SSH key
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+      - name: Copy the package to the server
+        run: scp task-manager.tar.gz "deploy@$SERVER:/tmp/task-manager-$GITHUB_SHA.tar.gz"
+
+      - name: Activate the new version
+        run: ssh "deploy@$SERVER" "/opt/taskmanager/deploy.sh $GITHUB_SHA"
