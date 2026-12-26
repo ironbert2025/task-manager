@@ -52,17 +52,4 @@ public class TaskListTests
         var remaining = Assert.Single(taskList.All);
         Assert.Equal("Two", remaining.Text);
     }
-
-    [Fact]
-    public void FiltersByStatus()
-    {
-        var taskList = new TaskList();
-        taskList.Add("One");
-        taskList.Add("Two");
-        taskList.All[0].IsCompleted = true;
-
-        Assert.Equal(2, taskList.Filter(TaskFilter.All).Count());
-        Assert.Equal("Two", Assert.Single(taskList.Filter(TaskFilter.Pending)).Text);
-        Assert.Equal("One", Assert.Single(taskList.Filter(TaskFilter.Completed)).Text);
-    }
 }

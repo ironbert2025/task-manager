@@ -7,8 +7,6 @@ public class TaskItem(int id, string text)
     public bool IsCompleted { get; set; }
 }
 
-public enum TaskFilter { All, Pending, Completed }
-
 public class TaskList
 {
     private readonly List<TaskItem> _tasks = [];
@@ -25,11 +23,4 @@ public class TaskList
     }
 
     public void Delete(int id) => _tasks.RemoveAll(t => t.Id == id);
-
-    public IEnumerable<TaskItem> Filter(TaskFilter filter) => filter switch
-    {
-        TaskFilter.Pending => _tasks.Where(t => !t.IsCompleted),
-        TaskFilter.Completed => _tasks.Where(t => t.IsCompleted),
-        _ => _tasks
-    };
 }
