@@ -19,6 +19,7 @@
                     <input type="checkbox" @bind="task.IsCompleted" />
                     @task.Text
                 </label>
+                <button type="button" @onclick="() => _taskList.Delete(task.Id)">Delete</button>
             </li>
         }
     </ul>

@@ -39,4 +39,17 @@ public class TaskListTests
 
         Assert.Equal(1, taskList.PendingCount);
     }
+
+    [Fact]
+    public void DeletesOnlyTheGivenTask()
+    {
+        var taskList = new TaskList();
+        taskList.Add("One");
+        taskList.Add("Two");
+
+        taskList.Delete(taskList.All[0].Id);
+
+        var remaining = Assert.Single(taskList.All);
+        Assert.Equal("Two", remaining.Text);
+    }
 }
