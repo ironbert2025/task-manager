@@ -11,8 +11,15 @@
         <button type="submit">Add</button>
     </form>
 
+    <select @bind="_filter" aria-label="Filter">
+        @foreach (var filter in Enum.GetValues<TaskFilter>())
+        {
+            <option value="@filter">@filter</option>
+        }
+    </select>
+
     <ul>
-        @foreach (var task in _taskList.All)
+        @foreach (var task in _taskList.Filter(_filter))
         {
             <li @key="task.Id">
                 <label class="@(task.IsCompleted ? "completed" : "")">
@@ -31,6 +38,7 @@
 @code {
     private readonly TaskList _taskList = new();
     private string? _text;
+    private TaskFilter _filter;
 
     private void AddTask()
     {
