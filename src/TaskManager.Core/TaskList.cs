@@ -21,4 +21,6 @@ public class TaskList
         _tasks.Add(new TaskItem(_nextId++, text.Trim()));
         return true;
     }
+
+    public void Delete(int id) => _tasks.RemoveAll(t => t.Id == id);
 }
